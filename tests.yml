@@ -1,0 +1,12 @@
+# Runs the tests on every push, on every branch. The Lab needs this.
+name: tests
+on: push
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - run: node --test
